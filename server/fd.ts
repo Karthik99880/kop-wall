@@ -2,7 +2,7 @@ const LONG = 's-maxage=300, stale-while-revalidate=600';
 const ROUTES: Array<[RegExp, string]> = [
   [/^competitions\/PL\/standings$/, LONG],
   [/^competitions\/PL\/scorers$/, LONG],
-  [/^teams\/64\/matches$/, 's-maxage=120'],
+  [/^teams\/64\/matches$/, LONG],
   [/^teams\/64$/, LONG],
 ];
 const PARAMS = ['season', 'limit', 'status'];
