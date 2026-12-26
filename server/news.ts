@@ -1,3 +1,5 @@
+import { memo } from './memo.js';
+
 export interface NewsItem { title: string; link: string; pubDate: string; source: string }
 
 const FEEDS = [
@@ -25,7 +27,7 @@ export function parseFeed(xml: string, source: string): NewsItem[] {
   return items;
 }
 
-export async function fetchNews(): Promise<NewsItem[]> {
+async function loadNews(): Promise<NewsItem[]> {
   const results = await Promise.allSettled(
     FEEDS.map(async f => {
       const res = await fetch(f.url, { signal: AbortSignal.timeout(8000) });
@@ -40,3 +42,5 @@ export async function fetchNews(): Promise<NewsItem[]> {
     .filter(i => !seen.has(i.link) && !!seen.add(i.link))
     .sort((a, b) => b.pubDate.localeCompare(a.pubDate));
 }
+
+export const fetchNews = () => memo('news', loadNews);
